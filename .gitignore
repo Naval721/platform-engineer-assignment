@@ -1,0 +1,12 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+data/chroma_db/
+logs/
+*.log
+.pytest_cache/
+eval/results/
+VIDEO_SCRIPT.md
+tmp/

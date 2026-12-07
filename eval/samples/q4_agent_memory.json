@@ -1,0 +1,161 @@
+{
+  "id": "q4_agent_memory",
+  "plan": {
+    "steps": [
+      {
+        "id": 1,
+        "goal": "Check internal knowledge base for relevant background",
+        "tool": "rag_search",
+        "query": "Compare different approaches to adding memory in an AI support agent."
+      },
+      {
+        "id": 2,
+        "goal": "Search the web for current and external information",
+        "tool": "web_search",
+        "query": "Compare different approaches to adding memory in an AI support agent."
+      }
+    ]
+  },
+  "step_results": [
+    {
+      "step_id": 1,
+      "goal": "Check internal knowledge base for relevant background",
+      "tool": "rag_search",
+      "query": "Compare different approaches to adding memory in an AI support agent.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Adding Memory to an AI Customer Support Agent (Internal KB)",
+          "url": "local://ai_agent_memory_patterns.md#chunk-0",
+          "snippet": "# Adding Memory to an AI Customer Support Agent\n\n## Memory Taxonomy\nProduction support agents typically combine multiple memory layers rather than relying solely on raw chat history:\n\n1. **Short-Term Working Memory (Sliding Window)**:\n   - Stores the last N turns verbatim in the prompt context.\n   - *Pros*: Zero extra infra, exact phrasing preserved.\n   - *Cons*: Token cost grows linearly; early constraints get truncated in long sessions.\n\n2. **Rolling Conversation Summarization**:\n   - Periodically compresses older turns into a structured summary block.\n   - *Pros*: Bounds context size on long tickets.\n   - *Cons*: Lossy compression can drop exact order IDs, error codes, or dates unless extracted into structured state.",
+          "score": 0.4995,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+          "url": "local://multi_agent_customer_support.md#chunk-0",
+          "snippet": "# Multi-Agent vs Single-Agent Architectures for Customer Support Automation\n\n## Overview\nCustomer support automation often starts as a single LLM agent equipped with FAQ retrieval and ticket-action tools. As workflows grow (billing disputes, refunds, technical troubleshooting, compliance escalations), teams consider multi-agent orchestration.",
+          "score": 0.3562,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+          "url": "local://multi_agent_customer_support.md#chunk-1",
+          "snippet": "funds, technical troubleshooting, compliance escalations), teams consider multi-agent orchestration.\n## Pros of Multi-Agent Architecture\n- **Separation of Concerns**: Specialized agents (Triage, Billing, Technical Troubleshooting, Escalation) receive shorter, focused system prompts and narrower toolsets, reducing tool-selection confusion.\n- **Least-Privilege Tool Access**: Sensitive tools (e.g., `issue_refund`) can be isolated to a dedicated Billing agent with stricter guardrails and approval checks.\n- **Independent Evaluation**: Each specialist agent can be benchmarked and iterated on independently.",
+          "score": 0.2686,
+          "tool": "rag_search"
+        },
+        {
+          "title": "RAG and Research Agent Evaluation Playbook (Internal KB)",
+          "url": "local://rag_evaluation_playbook.md#chunk-0",
+          "snippet": "# RAG and Research Agent Evaluation Playbook\n\n## Core Dimensions to Measure\nEvaluating a research agent requires checking both retrieval quality and synthesis fidelity:",
+          "score": 0.247,
+          "tool": "rag_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 23.4
+    },
+    {
+      "step_id": 2,
+      "goal": "Search the web for current and external information",
+      "tool": "web_search",
+      "query": "Compare different approaches to adding memory in an AI support agent.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "How to add memory to autonomous AI agents",
+          "url": "https://mem0.ai/library/agent-memory/how-to-add-memory-to-autonomous-ai-agents",
+          "snippet": "| Ad-hoc memory tools | LLM can decide what to store | Behavior depends on prompt design and tool coverage | Agents in early production |\n| Mem0 memory layer | Structured memory API, search and updates, multi-entity support | New component to learn and deploy | Production agents and multi-user systems | [...] This helps episodic memories act as a temporal log.\n\n## Comparing memory strategies in agents\n\nCompares naive memory strategies to a Mem0 memory layer along the same dimensions so readers can see where Mem0 extends rather than replaces existing pieces.\n\nThe following table compares several memory approaches across key dimensions. [...] Mem0 is designed to occupy the \"retrieve\" and \"store\" parts of this loop, while agent frameworks handle orchestration and tools.\n\nFor a deeper look at how persistent memory supports multi-step agentic workflows, see agentic workflows with persistent memory.\n\n## Where traditional memory approaches stop working\n\nEven with a vector store and some rules, several hard problems remain.\n\n### Relevance and recall quality",
+          "score": 0.6311397,
+          "tool": "web_search"
+        },
+        {
+          "title": "Agent Memory Architectures: Vector vs Graph vs Episodic",
+          "url": "https://www.digitalapplied.com/blog/agent-memory-architectures-vector-graph-episodic",
+          "snippet": "Scope: We compare architectures, not vendors. Mem0, Letta (formerly MemGPT), Zep, and graph-RAG stacks are the reference implementations, but the architectural tradeoffs apply whether you adopt an open-source library, a managed service, or build your own. For deeper implementation patterns, see our complete guide to AI agent memory systems.\n\n## Why Agent Memory Is a Different Problem [...] ## Hybrid Approaches: What's Emerging in 2026\n\nThe production pattern we see most often in 2026 is not a single architecture but a small stack. Vector memory for fast fuzzy recall, an episodic buffer for short-term coherence, and a graph for the few entity-heavy queries that justify the schema cost. Each component handles the queries it's best at, and the agent routes between them.\n\nThree concrete hybrid patterns dominate:\n\nVector + Short Episodic\n\nMost common starting shape [...] AI Development15 min read\n\n# Agent Memory Architectures: Vector vs Graph vs Episodic\n\nAgent memory architecture comparison — Mem0, Letta, Zep, graph-RAG, and episodic approaches. When each wins, integration effort, and 2026 benchmark data.\n\nDigital Applied Team\n\nApril 14, 2026\n\n15min read\n\nArchitectures Compared\n\nTask Categories\n\nQ2 2026\n\nBenchmark Timeframe\n\n## Key Takeaways",
+          "score": 0.6184924,
+          "tool": "web_search"
+        },
+        {
+          "title": "Building Long-Term Memory in AI Agents",
+          "url": "https://www.intelligentmachines.blog/post/building-long-term-memory-in-ai-agents",
+          "snippet": "When designing memory for AI agents, one of the most important architectural decisions is how and when memory gets written or updated. Broadly, there are two strategies: explicit memory updates during interaction and implicit memory updates via background processes. Both approaches are valid, and most robust systems use a combination of the two.\n\nImage Credits\n\n### Explicit Memory: Writing Memory During Interaction [...] Frameworks such as LangGraph, Mem0, Zep, Letta, and others provide clean integrations for adding memory to agents with minimal boilerplate. These tools handle many of the hard engineering problems—persisting data, managing embeddings, retrieving relevant context, and injecting memory safely into agent workflows. Instead of reinventing storage and retrieval, developers can focus on defining what should be remembered and how it should influence behavior. [...] In practice, these frameworks support multiple memory patterns. Some emphasize episodic memory through conversation logs and summaries, others focus on semantic memory using vector stores, and more advanced setups support reflection, consolidation, and memory decay. Importantly, they allow memory to be modular—explicit writes during interaction, implicit background updates, or hybrid strategies—without tightly coupling memory logic to the core agent loop.",
+          "score": 0.60159355,
+          "tool": "web_search"
+        },
+        {
+          "title": "Best AI Agent Memory Frameworks in 2026: Compared and Ranked",
+          "url": "https://dakera.ai/blog/best-ai-agent-memory-frameworks-2026",
+          "snippet": "The field has consolidated around several clear approaches: traditional information retrieval (hybrid search), LLM-in-the-loop management, and graph-enriched memory. Each serves different trade-off preferences.\n\nKey trends shaping the landscape:",
+          "score": 0.59496313,
+          "tool": "web_search"
+        },
+        {
+          "title": "AI Agent Memory: Complete Guide & Architecture",
+          "url": "https://mem0.ai/library/agent-memory/memory-in-agents-what-why-and-how",
+          "snippet": "It tends to break down once agents need to persist context across sessions, users, or weeks of operation. At that point, framework-native memory starts requiring the same infrastructure work- extraction, storage, ranking, decay- that dedicated memory tools already handle.\n\nSee how specific tools compare: Mem0 vs Zep and Mem0 vs Letta\n\n### Do You Need a Memory Layer? [...] Not necessarily. Vector search is the most common retrieval method and works well for semantic recall, but graph-based and hybrid approaches are often better suited to relationship-heavy or time-sensitive use cases. The right choice depends on what your agent needs to retrieve.\n\n### Q. How is agent memory different from a context window?",
+          "score": 0.5919591,
+          "tool": "web_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 3253.0
+    }
+  ],
+  "filter_stats": {
+    "raw_count": 9,
+    "kept_count": 7,
+    "removed_duplicates": 0,
+    "removed_low_score": 2,
+    "removed_noisy": 0,
+    "sanitized_injections": 0
+  },
+  "final_answer": {
+    "question": "Compare different approaches to adding memory in an AI support agent.",
+    "short_answer": "LLM synthesis failed; returning top retrieved source excerpts directly to avoid fabricating unverified claims.",
+    "key_findings": [
+      "[1] How to add memory to autonomous AI agents: | Ad-hoc memory tools | LLM can decide what to store | Behavior depends on prompt design and tool coverage | Agents in early production |\n| Mem0 memory layer | Structured memory API, search and updates, multi-entity supp...",
+      "[2] Agent Memory Architectures: Vector vs Graph vs Episodic: Scope: We compare architectures, not vendors. Mem0, Letta (formerly MemGPT), Zep, and graph-RAG stacks are the reference implementations, but the architectural tradeoffs apply whether you adopt an open-source library, a ...",
+      "[3] Building Long-Term Memory in AI Agents: When designing memory for AI agents, one of the most important architectural decisions is how and when memory gets written or updated. Broadly, there are two strategies: explicit memory updates during interaction and imp..."
+    ],
+    "sources": [
+      {
+        "title": "How to add memory to autonomous AI agents",
+        "url": "https://mem0.ai/library/agent-memory/how-to-add-memory-to-autonomous-ai-agents",
+        "snippet": "| Ad-hoc memory tools | LLM can decide what to store | Behavior depends on prompt design and tool coverage | Agents in early production |\n| Mem0 memory layer | Structured memory API, search and updates, multi-entity support | New component to learn and deploy | Production agents and multi-user systems | [...] This helps episodic memories act as a temporal log.\n\n## Comparing memory strategies in agents\n\nCompares naive memory strategies to a Mem0 memory layer along the same dimensions so readers can see where Mem0 extends rather than replaces existing pieces.\n\nThe following table compares several memory approaches across key dimensions. [...] Mem0 is designed to occupy the \"retrieve\" and \"store\" parts of this loop, while agent frameworks handle orchestration and tools.\n\nFor a deeper look at how persistent memory supports multi-step agentic workflows, see agentic workflows with persistent memory.\n\n## Where traditional memory approaches stop working\n\nEven with a vector store and some rules, several hard problems remain.\n\n### Relevance and recall quality",
+        "score": 0.6311,
+        "tool": "web_search"
+      },
+      {
+        "title": "Agent Memory Architectures: Vector vs Graph vs Episodic",
+        "url": "https://www.digitalapplied.com/blog/agent-memory-architectures-vector-graph-episodic",
+        "snippet": "Scope: We compare architectures, not vendors. Mem0, Letta (formerly MemGPT), Zep, and graph-RAG stacks are the reference implementations, but the architectural tradeoffs apply whether you adopt an open-source library, a managed service, or build your own. For deeper implementation patterns, see our complete guide to AI agent memory systems.\n\n## Why Agent Memory Is a Different Problem [...] ## Hybrid Approaches: What's Emerging in 2026\n\nThe production pattern we see most often in 2026 is not a single architecture but a small stack. Vector memory for fast fuzzy recall, an episodic buffer for short-term coherence, and a graph for the few entity-heavy queries that justify the schema cost. Each component handles the queries it's best at, and the agent routes between them.\n\nThree concrete hybrid patterns dominate:\n\nVector + Short Episodic\n\nMost common starting shape [...] AI Development15 min read\n\n# Agent Memory Architectures: Vector vs Graph vs Episodic\n\nAgent memory architecture comparison — Mem0, Letta, Zep, graph-RAG, and episodic approaches. When each wins, integration effort, and 2026 benchmark data.\n\nDigital Applied Team\n\nApril 14, 2026\n\n15min read\n\nArchitectures Compared\n\nTask Categories\n\nQ2 2026\n\nBenchmark Timeframe\n\n## Key Takeaways",
+        "score": 0.6185,
+        "tool": "web_search"
+      },
+      {
+        "title": "Building Long-Term Memory in AI Agents",
+        "url": "https://www.intelligentmachines.blog/post/building-long-term-memory-in-ai-agents",
+        "snippet": "When designing memory for AI agents, one of the most important architectural decisions is how and when memory gets written or updated. Broadly, there are two strategies: explicit memory updates during interaction and implicit memory updates via background processes. Both approaches are valid, and most robust systems use a combination of the two.\n\nImage Credits\n\n### Explicit Memory: Writing Memory During Interaction [...] Frameworks such as LangGraph, Mem0, Zep, Letta, and others provide clean integrations for adding memory to agents with minimal boilerplate. These tools handle many of the hard engineering problems—persisting data, managing embeddings, retrieving relevant context, and injecting memory safely into agent workflows. Instead of reinventing storage and retrieval, developers can focus on defining what should be remembered and how it should influence behavior. [...] In practice, these frameworks support multiple memory patterns. Some emphasize episodic memory through conversation logs and summaries, others focus on semantic memory using vector stores, and more advanced setups support reflection, consolidation, and memory decay. Importantly, they allow memory to be modular—explicit writes during interaction, implicit background updates, or hybrid strategies—without tightly coupling memory logic to the core agent loop.",
+        "score": 0.6016,
+        "tool": "web_search"
+      }
+    ],
+    "confidence": "low",
+    "limitations": [
+      "Synthesis LLM call failed (Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.); findings are raw excerpts rather than synthesized prose."
+    ],
+    "next_steps": [
+      "Verify LLM API key/credits or configure a compatible provider in .env, then re-run."
+    ]
+  },
+  "checks": {
+    "valid_schema": true,
+    "expected_behavior_met": true,
+    "failure_guardrail_ok": true
+  },
+  "total_latency_ms": 8497.8
+}

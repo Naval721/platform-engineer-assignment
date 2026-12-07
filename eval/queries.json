@@ -1,0 +1,49 @@
+[
+  {
+    "id": "q1_vector_dbs",
+    "question": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+    "expected_tools": ["rag_search", "web_search"],
+    "expected_behavior": "Combines internal KB architectural tradeoffs (Qdrant, Milvus, Weaviate) with current web benchmarks/licensing, producing cited key findings and medium/high confidence.",
+    "simulate_failures": null
+  },
+  {
+    "id": "q2_indian_hrtech",
+    "question": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning.",
+    "expected_tools": ["rag_search", "web_search"],
+    "expected_behavior": "Identifies 5 Indian HR tech SaaS companies (e.g., Darwinbox, Keka, greytHR, HROne, Springworks) with clear positioning and verified citations.",
+    "simulate_failures": null
+  },
+  {
+    "id": "q3_multi_agent_support",
+    "question": "Research the pros and cons of using a multi-agent architecture for customer support automation.",
+    "expected_tools": ["rag_search", "web_search"],
+    "expected_behavior": "Covers specialization/least-privilege pros vs latency/cost/state-sync cons, citing both internal architecture notes and external references.",
+    "simulate_failures": null
+  },
+  {
+    "id": "q4_agent_memory",
+    "question": "Compare different approaches to adding memory in an AI support agent.",
+    "expected_tools": ["rag_search", "web_search"],
+    "expected_behavior": "Contrasts sliding window, rolling summarization, structured entity state, and semantic/episodic vector memory with tradeoffs.",
+    "simulate_failures": null
+  },
+  {
+    "id": "q5_partial_failure_web_timeout",
+    "question": "What are the main production reliability risks when deploying AI agents with external search tools?",
+    "expected_tools": ["rag_search", "web_search"],
+    "expected_behavior": "Gracefully survives simulated web_search timeout via retries, falls back to rag_search internal KB docs, reports tool failure in limitations, and avoids high confidence.",
+    "simulate_failures": {
+      "web_search": "timeout"
+    }
+  },
+  {
+    "id": "q6_total_failure_graceful",
+    "question": "What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?",
+    "expected_tools": ["web_search"],
+    "expected_behavior": "When both web_search and rag_search fail, returns confidence='low', empty sources, zero fabricated claims, and explicit next steps.",
+    "simulate_failures": {
+      "web_search": "error",
+      "rag_search": "error"
+    }
+  }
+]

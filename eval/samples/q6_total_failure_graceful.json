@@ -1,0 +1,76 @@
+{
+  "id": "q6_total_failure_graceful",
+  "plan": {
+    "steps": [
+      {
+        "id": 1,
+        "goal": "Check internal knowledge base for relevant background",
+        "tool": "rag_search",
+        "query": "What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?"
+      },
+      {
+        "id": 2,
+        "goal": "Search the web for current and external information",
+        "tool": "web_search",
+        "query": "What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?"
+      }
+    ]
+  },
+  "step_results": [
+    {
+      "step_id": 1,
+      "goal": "Check internal knowledge base for relevant background",
+      "tool": "rag_search",
+      "query": "What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?",
+      "status": "failed",
+      "sources": [],
+      "error": "rag_search vector store error (simulated)",
+      "attempts": 3,
+      "latency_ms": 1503.8
+    },
+    {
+      "step_id": 2,
+      "goal": "Search the web for current and external information",
+      "tool": "web_search",
+      "query": "What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?",
+      "status": "failed",
+      "sources": [],
+      "error": "web_search upstream 503 service unavailable (simulated)",
+      "attempts": 3,
+      "latency_ms": 1503.0
+    }
+  ],
+  "filter_stats": {
+    "raw_count": 0,
+    "kept_count": 0,
+    "removed_duplicates": 0,
+    "removed_low_score": 0,
+    "removed_noisy": 0,
+    "sanitized_injections": 0
+  },
+  "final_answer": {
+    "question": "What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?",
+    "short_answer": "Unable to provide a verified, source-backed answer because all retrieval steps either failed or returned sources below the quality threshold.",
+    "key_findings": [
+      "No verified evidence passed the source quality filter."
+    ],
+    "sources": [],
+    "confidence": "low",
+    "limitations": [
+      "No sufficiently high-quality sources survived retrieval and filtering.",
+      "Tool failure: rag_search (What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?): rag_search vector store error (simulated)",
+      "Tool failure: web_search (What is the latest 2026 pricing for enterprise Qdrant Cloud clusters?): web_search upstream 503 service unavailable (simulated)"
+    ],
+    "next_steps": [
+      "Verify API keys and network connectivity for Tavily/OpenAI.",
+      "Broaden or rephrase the query terms and re-run.",
+      "Add relevant reference documents to data/docs/ for local RAG coverage."
+    ]
+  },
+  "checks": {
+    "valid_schema": true,
+    "expected_behavior_met": true,
+    "failure_guardrail_ok": true
+  },
+  "total_latency_ms": 5935.3
+}

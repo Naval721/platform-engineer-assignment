@@ -1,0 +1,110 @@
+{
+  "id": "q5_partial_failure_web_timeout",
+  "plan": {
+    "steps": [
+      {
+        "id": 1,
+        "goal": "Check internal knowledge base for relevant background",
+        "tool": "rag_search",
+        "query": "What are the main production reliability risks when deploying AI agents with external search tools?"
+      },
+      {
+        "id": 2,
+        "goal": "Search the web for current and external information",
+        "tool": "web_search",
+        "query": "What are the main production reliability risks when deploying AI agents with external search tools?"
+      }
+    ]
+  },
+  "step_results": [
+    {
+      "step_id": 1,
+      "goal": "Check internal knowledge base for relevant background",
+      "tool": "rag_search",
+      "query": "What are the main production reliability risks when deploying AI agents with external search tools?",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Production Reliability Patterns for AI Agents (Internal KB)",
+          "url": "local://production_agent_reliability.md#chunk-0",
+          "snippet": "# Production Reliability Patterns for AI Agents",
+          "score": 0.7596,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+          "url": "local://multi_agent_customer_support.md#chunk-0",
+          "snippet": "# Multi-Agent vs Single-Agent Architectures for Customer Support Automation\n\n## Overview\nCustomer support automation often starts as a single LLM agent equipped with FAQ retrieval and ticket-action tools. As workflows grow (billing disputes, refunds, technical troubleshooting, compliance escalations), teams consider multi-agent orchestration.",
+          "score": 0.2721,
+          "tool": "rag_search"
+        },
+        {
+          "title": "RAG and Research Agent Evaluation Playbook (Internal KB)",
+          "url": "local://rag_evaluation_playbook.md#chunk-1",
+          "snippet": "Measure\nEvaluating a research agent requires checking both retrieval quality and synthesis fidelity:\n1. **Plan & Tool Selection Accuracy**: Did the planner choose `rag_search` for internal knowledge questions and `web_search` for fresh external facts?\n2. **Retrieval Relevance & Noise Ratio**: What percentage of retrieved chunks/URLs pass the score threshold and contain relevant evidence?\n3. **Groundedness / Citation Fidelity**: Are all key findings supported by the retained sources without fabricated URLs or unsupported statistics?\n4. **Failure & Edge-Case Behavior**: When a tool times out, returns malformed JSON, or yields zero sources, does the agent lower confidence and surface limitations instead of hallucinating?\n5. **Latency & Token Budget**: Track p50/p95 end-to-end latency and total prompt/completion tokens per query.",
+          "score": 0.2601,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Indian B2B SaaS Startups in HR Tech (Internal Market Brief) (Internal KB)",
+          "url": "local://indian_hrtech_saas_notes.md#chunk-2",
+          "snippet": "**HROne** — Positioned around \"workflow-driven\" HR automation for mid-market Indian enterprises, focusing on inbox-style approvals and low implementation friction.\n5. **Springworks** — Focuses on HR productivity micro-products (background verification via SpringVerify, employee engagement via EngageWith) integrated into Slack and Microsoft Teams.",
+          "score": 0.2137,
+          "tool": "rag_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 20.1
+    },
+    {
+      "step_id": 2,
+      "goal": "Search the web for current and external information",
+      "tool": "web_search",
+      "query": "What are the main production reliability risks when deploying AI agents with external search tools?",
+      "status": "failed",
+      "sources": [],
+      "error": "web_search timed out (simulated failure)",
+      "attempts": 3,
+      "latency_ms": 1503.6
+    }
+  ],
+  "filter_stats": {
+    "raw_count": 4,
+    "kept_count": 1,
+    "removed_duplicates": 0,
+    "removed_low_score": 3,
+    "removed_noisy": 0,
+    "sanitized_injections": 0
+  },
+  "final_answer": {
+    "question": "What are the main production reliability risks when deploying AI agents with external search tools?",
+    "short_answer": "LLM synthesis failed; returning top retrieved source excerpts directly to avoid fabricating unverified claims.",
+    "key_findings": [
+      "[1] Production Reliability Patterns for AI Agents (Internal KB): # Production Reliability Patterns for AI Agents..."
+    ],
+    "sources": [
+      {
+        "title": "Production Reliability Patterns for AI Agents (Internal KB)",
+        "url": "local://production_agent_reliability.md#chunk-0",
+        "snippet": "# Production Reliability Patterns for AI Agents",
+        "score": 0.7596,
+        "tool": "rag_search"
+      }
+    ],
+    "confidence": "low",
+    "limitations": [
+      "Synthesis LLM call failed (Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.); findings are raw excerpts rather than synthesized prose.",
+      "Tool step 2 (web_search) failed: web_search timed out (simulated failure)"
+    ],
+    "next_steps": [
+      "Verify LLM API key/credits or configure a compatible provider in .env, then re-run."
+    ]
+  },
+  "checks": {
+    "valid_schema": true,
+    "expected_behavior_met": true,
+    "failure_guardrail_ok": true
+  },
+  "total_latency_ms": 7099.9
+}

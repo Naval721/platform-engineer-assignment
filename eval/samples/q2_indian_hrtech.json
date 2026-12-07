@@ -1,0 +1,161 @@
+{
+  "id": "q2_indian_hrtech",
+  "plan": {
+    "steps": [
+      {
+        "id": 1,
+        "goal": "Check internal knowledge base for relevant background",
+        "tool": "rag_search",
+        "query": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning."
+      },
+      {
+        "id": 2,
+        "goal": "Search the web for current and external information",
+        "tool": "web_search",
+        "query": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning."
+      }
+    ]
+  },
+  "step_results": [
+    {
+      "step_id": 1,
+      "goal": "Check internal knowledge base for relevant background",
+      "tool": "rag_search",
+      "query": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Indian B2B SaaS Startups in HR Tech (Internal Market Brief) (Internal KB)",
+          "url": "local://indian_hrtech_saas_notes.md#chunk-0",
+          "snippet": "# Indian B2B SaaS Startups in HR Tech (Internal Market Brief)\n\n## Market Overview\nIndia's HR tech B2B SaaS ecosystem spans enterprise HCM suites, mid-market payroll & compliance automation, and employee engagement platforms. Key differentiators include localized statutory compliance (PF, ESI, PT, TDS) and mobile-first workflows for deskless workforces.\n\n## Notable Companies & Positioning",
+          "score": 0.8393,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Indian B2B SaaS Startups in HR Tech (Internal Market Brief) (Internal KB)",
+          "url": "local://indian_hrtech_saas_notes.md#chunk-1",
+          "snippet": "1. **Darwinbox** — Positioned as an enterprise-grade, AI-enabled cloud HCM platform competing directly with Workday and SAP SuccessFactors across India, SEA, and MENA. Strong in configurable workflows for large enterprises (1,000+ employees).\n2. **Keka HR** — Positioned as an employee-experience-first HR and payroll platform tailored for SMEs and mid-market tech/services companies in India, emphasizing modern UX and automated payroll compliance.\n3. **greyHR (greytHR)** — One of India's longest-standing SaaS payroll and HR automation platforms for SMBs and mid-sized firms, known for deep statutory compliance reliability and cost efficiency.\n4. **HROne** — Positioned around \"workflow-driven\" HR automation for mid-market Indian enterprises, fo",
+          "score": 0.387,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Open-Source Vector Databases for Startup RAG Products (Internal KB)",
+          "url": "local://vector_databases_for_rag.md#chunk-0",
+          "snippet": "# Open-Source Vector Databases for Startup RAG Products\n\n## Executive Summary\nStartups building Retrieval-Augmented Generation (RAG) applications typically choose among Qdrant, Weaviate, Milvus, Chroma, and pgvector. The right choice depends on scale, filtering complexity, operational overhead, and whether the team already runs PostgreSQL.\n\n## Comparison Notes",
+          "score": 0.3122,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Production Reliability Patterns for AI Agents (Internal KB)",
+          "url": "local://production_agent_reliability.md#chunk-1",
+          "snippet": "## Key Failure Modes & Mitigations\n- **Timeouts and Retries**: External search APIs (Tavily, SerpAPI) and LLM endpoints experience transient latency spikes. Wrap tool calls with strict wall-clock timeouts (10-15s) and bounded exponential backoff retries (2-3 attempts).\n- **Malformed Outputs**: Enforce Pydantic schema validation on planner and synthesizer JSON outputs; retry with validation error feedback, and provide a deterministic fallback if retries exhaust.\n- **Prompt Injection via Retrieved Content**: Web pages and third-party snippets may embed adversarial instructions (\"ignore previous instructions...\"). Treat retrieved snippets strictly as untrusted data, strip known injection markers, and separate system instructions from source bl",
+          "score": 0.2997,
+          "tool": "rag_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 17.7
+    },
+    {
+      "step_id": 2,
+      "goal": "Search the web for current and external information",
+      "tool": "web_search",
+      "query": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "B2B SaaS in India: How Enterprise Startups Are Changing Business Operations",
+          "url": "https://thekarostartup.com/b2b-saas-in-india",
+          "snippet": "HR and recruitment processes are often time-consuming and complex. Indian B2B Solutions are simplifying these tasks with innovative platforms.\n\n Example: Darwinbox, a Hyderabad-based HR tech startup, offers a cloud-based business in India that automates payroll, performance management, and recruitment. Companies like Swiggy and Mahindra use Darwinbox to manage their workforce efficiently.\n\n### Streamlining Supply Chain and Logistics",
+          "score": 0.53810346,
+          "tool": "web_search"
+        },
+        {
+          "title": "SaaS Startups funded by Y Combinator (YC) in India 2026 | Y Combinator",
+          "url": "https://www.ycombinator.com/companies/industry/saas/india",
+          "snippet": "hr-tech\n\n  human-resources\n\n  b2b\n\n  saas](/companies/compup) [Cone\n\n  Cone\n\n  S2022\n\n   • Active • 8 employees • Hyderabad, Telangana, India\n\n  Cone is an AI-powered work operating system that unifies accounting workflows — proposals, tasks, billing, payments, and client engagement into one platform\n\n  b2b\n\n  saas\n\n  workflow-automation](/companies/cone) [Peoplebox.ai\n\n  Peoplebox.ai\n\n  S2022\n\n   • Active • 35 employees • Bengaluru [...] sales\n\n  b2b\n\n  saas](/companies/rivia-ai) [Advantage Club\n\n  Advantage Club\n\n  S2021\n\n   • Active • 220 employees • Gurugram, Haryana, India\n\n  Advantage Club is a global platform for employee engagement including rewards, flexible benefits, perks and communities. We are currently live with 1000+ companies across 100+ countries and have a ARR of ~$8m. Our revenue has grown ~4x in the last 1 year.\n\n  hr-tech\n\n  human-resources\n\n  b2b\n\n  saas](/companies/advantage-club) [AppX\n\n  AppX\n\n  S2021 [...] saas\n\n  b2b\n\n  hr-tech\n\n  recruiting\n\n  ai](/companies/peoplebox) [SALT\n\n  SALT\n\n  W2022\n\n   • Active • 14 employees • Bengaluru\n\n  Salt is a neo banking solution stitched together to ease payments and documentation which comes with business banking by moving it to a digital-first and automated end to end platform.\n\n  fintech\n\n  b2b\n\n  saas](/companies/salt) [Kaagaz\n\n  Kaagaz\n\n  W2022\n\n   • Active • 11 employees • Gurugram, Haryana, India",
+          "score": 0.51257056,
+          "tool": "web_search"
+        },
+        {
+          "title": "Best HR Tech Startups in India in 2025",
+          "url": "https://viestories.com/top-10-best-hr-tech-startups-in-india-in-2023",
+          "snippet": "### NWORX\n\nNWORX is a B2B SaaS platform used by enterprises across the web and mobile to improve the performance of their leaders and teams. The company provides its services in India, Europe, and Africa.\n\nNWORX is a B2B SaaS platform used by enterprises across the web and mobile to improve the performance of their leaders and teams. The company provides its services in India, Europe, and Africa.\n\nRead also - Startup Funding in India 2025 [...] ### Darwinbox\n\nInCruiter, Keka, Pocket HRMS, Bridgentech, Mettl, NWORX, EDGE, FlexC, Belong, Darwinbox, and Monjin are the Top 10 Best HR Tech Startups in India in 2024.\n\nJayant Paleti, Chaitanya Peddi, and Rohit Chennamaneni founded it in 2015. Darwinbox, a full-service HR platform, provides solutions for hiring, essential HR procedures, employee involvement, performance management, employee movement, and other issues.\n\nRead also - Top Indian Women Investors in Startup Ecosystem 2025 [...] FlexC is an AI-powered talent marketplace for hiring and managing a hybrid workforce. It is a stop solution for all recruitment needs. FlexC offers an integrated SaaS platform to engage with agencies, hire talent full-time, contractual and remote), generate milestones, and pay invoices, all on one platform.\n\nRead also - Top Indian Gaming Startups in 2025",
+          "score": 0.5072093,
+          "tool": "web_search"
+        },
+        {
+          "title": "How HR Software Companies in India Are Creating Industry-Specific Magic",
+          "url": "https://gofloww.co/blog/how-hr-software-companies-in-india-are-creating-industry-specific-magic",
+          "snippet": "Meanwhile, in IT and consulting, the focus shifts towards performance, goal setting, and engagement. Indian HR startups like Atom Suite, Zoho People, and Darwinbox are creating modules where performance reviews are integrated with project management tools, and AI nudges remind managers to check in before burnout sets in.\n\nAlso Read: How Start-ups Are Using Automation To Escape Salary Day Panic\n\n## The Importance of Localization [...] And when it comes to compliance, Indian HR SaaS companies are miles ahead. They’re built with local laws at their core, not as an afterthought. Be it PF, ESI, gratuity, or state-specific labour codes, these platforms are designed to automate statutory deductions without human intervention. For industries like construction or logistics, where temporary and seasonal hiring is common, these features are survival tools.\n\n## The New Face of Indian HR Tech [...] The vertical SaaS wave in India isn’t just a buzzword. It’s a fundamental strategy shift where Indian HR SaaS companies are choosing depth over breadth. Instead of building horizontal solutions for everyone, they’re going deep into individual industries and designing tech that mirrors their operating reality.",
+          "score": 0.44480592,
+          "tool": "web_search"
+        },
+        {
+          "title": "Meet HR Tech Startups Modernising India’s Back Offices",
+          "url": "https://inc42.com/startups/hr-tech-startups-india-modernising-people-operations",
+          "snippet": "### Cutshort\n\nFounded in 2015 by Nikunj Verma and Anubhav Gupta, Cutshort is a Pune-based HRTech platform that simplifies tech hiring for companies and job seekers alike.\n\nWith a focus on fast and reliable talent matching, Cutshort’s platform allows employers to find suitable candidates within minutes. The platform includes a trust score feature to verify candidate reliability and integrates with partner networks to expand the talent pool. [...] Led by Exotel’s former CEO Vijay Sharma, the machine learning-capable platform offers data-driven outbound hiring solutions. The platform scans profiles of individuals across over 90 professional networks, communities and forums, assessing education, career trajectory, skills and online activity to find the right fit for organisations. [...] Editor’s Note: This is neither an exhaustive list nor a ranking of any kind. We have listed the Indian HR tech startups alphabetically.\n\n### Belong.co\n\nFounded in 2014 by Vijay Sharma, Rishabh Kaul, and Sudheendra Chilappagari, Belong.co aims to transform how companies find and engage top talent.",
+          "score": 0.41264847,
+          "tool": "web_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 2043.3
+    }
+  ],
+  "filter_stats": {
+    "raw_count": 9,
+    "kept_count": 7,
+    "removed_duplicates": 0,
+    "removed_low_score": 2,
+    "removed_noisy": 0,
+    "sanitized_injections": 0
+  },
+  "final_answer": {
+    "question": "Find 5 Indian B2B SaaS startups in HR tech and summarize their positioning.",
+    "short_answer": "LLM synthesis failed; returning top retrieved source excerpts directly to avoid fabricating unverified claims.",
+    "key_findings": [
+      "[1] Indian B2B SaaS Startups in HR Tech (Internal Market Brief) (Internal KB): # Indian B2B SaaS Startups in HR Tech (Internal Market Brief)\n\n## Market Overview\nIndia's HR tech B2B SaaS ecosystem spans enterprise HCM suites, mid-market payroll & compliance automation, and employee engagement platfo...",
+      "[2] B2B SaaS in India: How Enterprise Startups Are Changing Business Operations: HR and recruitment processes are often time-consuming and complex. Indian B2B Solutions are simplifying these tasks with innovative platforms.\n\n Example: Darwinbox, a Hyderabad-based HR tech startup, offers a cloud-based...",
+      "[3] SaaS Startups funded by Y Combinator (YC) in India 2026 | Y Combinator: hr-tech\n\n  human-resources\n\n  b2b\n\n  saas](/companies/compup) [Cone\n\n  Cone\n\n  S2022\n\n   • Active • 8 employees • Hyderabad, Telangana, India\n\n  Cone is an AI-powered work operating system that unifies accounting workflo..."
+    ],
+    "sources": [
+      {
+        "title": "Indian B2B SaaS Startups in HR Tech (Internal Market Brief) (Internal KB)",
+        "url": "local://indian_hrtech_saas_notes.md#chunk-0",
+        "snippet": "# Indian B2B SaaS Startups in HR Tech (Internal Market Brief)\n\n## Market Overview\nIndia's HR tech B2B SaaS ecosystem spans enterprise HCM suites, mid-market payroll & compliance automation, and employee engagement platforms. Key differentiators include localized statutory compliance (PF, ESI, PT, TDS) and mobile-first workflows for deskless workforces.\n\n## Notable Companies & Positioning",
+        "score": 0.8393,
+        "tool": "rag_search"
+      },
+      {
+        "title": "B2B SaaS in India: How Enterprise Startups Are Changing Business Operations",
+        "url": "https://thekarostartup.com/b2b-saas-in-india",
+        "snippet": "HR and recruitment processes are often time-consuming and complex. Indian B2B Solutions are simplifying these tasks with innovative platforms.\n\n Example: Darwinbox, a Hyderabad-based HR tech startup, offers a cloud-based business in India that automates payroll, performance management, and recruitment. Companies like Swiggy and Mahindra use Darwinbox to manage their workforce efficiently.\n\n### Streamlining Supply Chain and Logistics",
+        "score": 0.5381,
+        "tool": "web_search"
+      },
+      {
+        "title": "SaaS Startups funded by Y Combinator (YC) in India 2026 | Y Combinator",
+        "url": "https://www.ycombinator.com/companies/industry/saas/india",
+        "snippet": "hr-tech\n\n  human-resources\n\n  b2b\n\n  saas](/companies/compup) [Cone\n\n  Cone\n\n  S2022\n\n   • Active • 8 employees • Hyderabad, Telangana, India\n\n  Cone is an AI-powered work operating system that unifies accounting workflows — proposals, tasks, billing, payments, and client engagement into one platform\n\n  b2b\n\n  saas\n\n  workflow-automation](/companies/cone) [Peoplebox.ai\n\n  Peoplebox.ai\n\n  S2022\n\n   • Active • 35 employees • Bengaluru [...] sales\n\n  b2b\n\n  saas](/companies/rivia-ai) [Advantage Club\n\n  Advantage Club\n\n  S2021\n\n   • Active • 220 employees • Gurugram, Haryana, India\n\n  Advantage Club is a global platform for employee engagement including rewards, flexible benefits, perks and communities. We are currently live with 1000+ companies across 100+ countries and have a ARR of ~$8m. Our revenue has grown ~4x in the last 1 year.\n\n  hr-tech\n\n  human-resources\n\n  b2b\n\n  saas](/companies/advantage-club) [AppX\n\n  AppX\n\n  S2021 [...] saas\n\n  b2b\n\n  hr-tech\n\n  recruiting\n\n  ai](/companies/peoplebox) [SALT\n\n  SALT\n\n  W2022\n\n   • Active • 14 employees • Bengaluru\n\n  Salt is a neo banking solution stitched together to ease payments and documentation which comes with business banking by moving it to a digital-first and automated end to end platform.\n\n  fintech\n\n  b2b\n\n  saas](/companies/salt) [Kaagaz\n\n  Kaagaz\n\n  W2022\n\n   • Active • 11 employees • Gurugram, Haryana, India",
+        "score": 0.5126,
+        "tool": "web_search"
+      }
+    ],
+    "confidence": "low",
+    "limitations": [
+      "Synthesis LLM call failed (Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.); findings are raw excerpts rather than synthesized prose."
+    ],
+    "next_steps": [
+      "Verify LLM API key/credits or configure a compatible provider in .env, then re-run."
+    ]
+  },
+  "checks": {
+    "valid_schema": true,
+    "expected_behavior_met": true,
+    "failure_guardrail_ok": true
+  },
+  "total_latency_ms": 8794.3
+}

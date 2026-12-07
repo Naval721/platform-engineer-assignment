@@ -1,0 +1,161 @@
+{
+  "id": "q3_multi_agent_support",
+  "plan": {
+    "steps": [
+      {
+        "id": 1,
+        "goal": "Check internal knowledge base for relevant background",
+        "tool": "rag_search",
+        "query": "Research the pros and cons of using a multi-agent architecture for customer support automation."
+      },
+      {
+        "id": 2,
+        "goal": "Search the web for current and external information",
+        "tool": "web_search",
+        "query": "Research the pros and cons of using a multi-agent architecture for customer support automation."
+      }
+    ]
+  },
+  "step_results": [
+    {
+      "step_id": 1,
+      "goal": "Check internal knowledge base for relevant background",
+      "tool": "rag_search",
+      "query": "Research the pros and cons of using a multi-agent architecture for customer support automation.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+          "url": "local://multi_agent_customer_support.md#chunk-0",
+          "snippet": "# Multi-Agent vs Single-Agent Architectures for Customer Support Automation\n\n## Overview\nCustomer support automation often starts as a single LLM agent equipped with FAQ retrieval and ticket-action tools. As workflows grow (billing disputes, refunds, technical troubleshooting, compliance escalations), teams consider multi-agent orchestration.",
+          "score": 0.92,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+          "url": "local://multi_agent_customer_support.md#chunk-1",
+          "snippet": "funds, technical troubleshooting, compliance escalations), teams consider multi-agent orchestration.\n## Pros of Multi-Agent Architecture\n- **Separation of Concerns**: Specialized agents (Triage, Billing, Technical Troubleshooting, Escalation) receive shorter, focused system prompts and narrower toolsets, reducing tool-selection confusion.\n- **Least-Privilege Tool Access**: Sensitive tools (e.g., `issue_refund`) can be isolated to a dedicated Billing agent with stricter guardrails and approval checks.\n- **Independent Evaluation**: Each specialist agent can be benchmarked and iterated on independently.",
+          "score": 0.5946,
+          "tool": "rag_search"
+        },
+        {
+          "title": "RAG and Research Agent Evaluation Playbook (Internal KB)",
+          "url": "local://rag_evaluation_playbook.md#chunk-1",
+          "snippet": "Measure\nEvaluating a research agent requires checking both retrieval quality and synthesis fidelity:\n1. **Plan & Tool Selection Accuracy**: Did the planner choose `rag_search` for internal knowledge questions and `web_search` for fresh external facts?\n2. **Retrieval Relevance & Noise Ratio**: What percentage of retrieved chunks/URLs pass the score threshold and contain relevant evidence?\n3. **Groundedness / Citation Fidelity**: Are all key findings supported by the retained sources without fabricated URLs or unsupported statistics?\n4. **Failure & Edge-Case Behavior**: When a tool times out, returns malformed JSON, or yields zero sources, does the agent lower confidence and surface limitations instead of hallucinating?\n5. **Latency & Token Budget**: Track p50/p95 end-to-end latency and total prompt/completion tokens per query.",
+          "score": 0.5928,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+          "url": "local://multi_agent_customer_support.md#chunk-2",
+          "snippet": "**Independent Evaluation**: Each specialist agent can be benchmarked and iterated on independently.\n## Cons of Multi-Agent Architecture\n- **Latency & Token Cost**: Handoffs between router and specialist agents add extra LLM round-trips and repeated context serialization.\n- **State Synchronization Bugs**: Dropping conversation context or misrouting intents between agents creates frustrating loops for end users.\n- **Debugging Complexity**: Tracing failures across asynchronous agent hops requires correlation IDs and distributed tracing.\n\n## Practical Recommendation\nStart with a single well-structured agent + deterministic routing/state machine until tool count exceeds ~8-10 or compliance boundaries require strict isolation.",
+          "score": 0.5261,
+          "tool": "rag_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 17.6
+    },
+    {
+      "step_id": 2,
+      "goal": "Search the web for current and external information",
+      "tool": "web_search",
+      "query": "Research the pros and cons of using a multi-agent architecture for customer support automation.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Multi-Agent Systems: Orchestration, Communication, and Collaboration",
+          "url": "https://cosupport.ai/articles/multi-agent-systems-orchestration-communication-collaboration",
+          "snippet": "| Support Function | Automation Rate | Key Benefit |\n---\n| Ticket Classification & Routing | 90%+ | Faster response times, accurate assignment |\n| Cross-Channel Context Management | 85%+ | Consistent experience, reduced customer effort |\n| Proactive Issue Prevention | 60-75% | Lower ticket volume, higher satisfaction |\n\n## Pros and Cons of Multi-Agent Systems [...] Another major advantage is scalability without proportional cost increases. Companies report automating up to 90% of support tasks using multi-agent systems. This allows businesses to handle larger ticket volumes without hiring additional staff. For the remaining 10% of complex cases, human agents step in - armed with complete context - making these interactions more efficient, too. [...] Multi-agent systems are changing the game in customer support by using specialized agents that work together. They can handle everything from straightforward questions to intricate, multi-step issues seamlessly.\n\nKey features like orchestration, communication, and collaboration make this possible. Orchestration automates workflows, ensuring efficiency. Communication enables agents to share context, while collaboration ensures customers never have to repeat themselves or start over.",
+          "score": 0.74927074,
+          "tool": "web_search"
+        },
+        {
+          "title": "AI Chat Agents for Customer Support: Top 11",
+          "url": "https://www.usefini.com/guides/best-ai-chat-agents-customer-support",
+          "snippet": "Best for: Teams wanting a single AI system that covers autonomous resolution, triage, QA, and agent copilot in one deployment.\n\nPros:\n\n- Multi-agent architecture spans solve, triage, QA, and copilot rather than requiring separate tools\n- Trained on historical tickets so the system reflects your support patterns from day one\n- Copilot for human agents supports the collaboration side of AI-assisted support\n\nCons: [...] Cons:\n\n- Pricing not publicly available, and enterprise multi-agent deployments can carry higher implementation costs\n- Breadth of agents means buyers should verify depth in any single function against focused competitors\n\nPricing: Contact sales for pricing\n\n### 6. Decagon",
+          "score": 0.7409249,
+          "tool": "web_search"
+        },
+        {
+          "title": "Multi-Agent Architecture in CX: Hype or Real Shift?",
+          "url": "https://www.ayudo.ai/blog/multi-agent-architecture-in-cx",
+          "snippet": "For CX leaders, the real decision is not whether multi-agent AI is overhyped. The decision is whether to prepare for a future where automation looks less like a chatbot and more like a coordinated team. Customer support has always thrived on collaboration, specialization, and adaptability. AI will only succeed when it reflects those same principles. Multi-agent architecture may not be perfect today, but it signals where support is heading: a world where digital teammates handle specialized work [...] These agents communicate in the background, coordinating so the customer experiences a seamless conversation.\n\nMany companies experimented with single-agent chatbots and found them useful for simple tasks but unreliable in complex ones. Multi-agent setups promise more.\n\nFor CX leaders, this isn’t just about technology. It is about designing support systems that can grow with the business instead of constantly being patched and rebuilt. [...] The promise is exciting, but reality is harder. Multi-agent setups introduce challenges that leaders must be aware of before they invest.\n\nEarly adopters sometimes overestimate readiness. The hype sells a vision of AI agents working like seasoned employees, but the orchestration layer is often the weakest link.\n\nDespite the hurdles, real examples are emerging that showcase how multi-agent architecture can reshape support.",
+          "score": 0.69336915,
+          "tool": "web_search"
+        },
+        {
+          "title": "Multi-Agent Orchestration Patterns: Coordinating AI Systems",
+          "url": "https://www.ai-agentsplus.com/blog/multi-agent-orchestration-patterns-2026",
+          "snippet": "`1. \"How do I reset my password?\" → FAQ Agent (cheap, fast) 2. \"I was charged twice for order #12345\" → Billing Agent (specialized, integrates with payment system) 3. \"This feature isn't working, here are logs...\" → Technical Agent (expensive, deep reasoning) 4. \"Talk to a human\" → Human Escalation`\n\nPros:\n\n- Cost-efficient (match task to capability)\n- Fast (simple tasks don't pay premium model latency)\n- Scalable (add new agents for new domains)\n\nCons:",
+          "score": 0.6706083,
+          "tool": "web_search"
+        },
+        {
+          "title": "Single Agent vs Multi Agent in AI Support Architectures",
+          "url": "https://supportgpt.app/blog/single-agent-vs-multi-agent-in-ai",
+          "snippet": "The current evidence makes the trade-off easier to evaluate. The 2026 controlled research did not show that multi-agent systems win by default. It showed that performance depends on task structure, baseline capability, coordination design, and compute limits. [...] That difference matters for support. A customer asking for an order status and a refund policy may benefit from separate lookups. A customer describing a complicated account problem over several conversational turns may be better served by one agent that maintains the complete context.\n\n### Cost and latency are architectural outcomes [...] The research lineage matters because it prevents a common mistake. Today's orchestration tools make it easier to create agent networks, but they don't remove the underlying coordination problem. Better tooling gives teams more control. It doesn't make every workflow distributable.\n\n## Decision Criteria and Monitoring Baseline You Can Use Today\n\nUse a measurable selection rule:",
+          "score": 0.6676896,
+          "tool": "web_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 1832.2
+    }
+  ],
+  "filter_stats": {
+    "raw_count": 9,
+    "kept_count": 9,
+    "removed_duplicates": 0,
+    "removed_low_score": 0,
+    "removed_noisy": 0,
+    "sanitized_injections": 0
+  },
+  "final_answer": {
+    "question": "Research the pros and cons of using a multi-agent architecture for customer support automation.",
+    "short_answer": "LLM synthesis failed; returning top retrieved source excerpts directly to avoid fabricating unverified claims.",
+    "key_findings": [
+      "[1] Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB): # Multi-Agent vs Single-Agent Architectures for Customer Support Automation\n\n## Overview\nCustomer support automation often starts as a single LLM agent equipped with FAQ retrieval and ticket-action tools. As workflows gr...",
+      "[2] Multi-Agent Systems: Orchestration, Communication, and Collaboration: | Support Function | Automation Rate | Key Benefit |\n---\n| Ticket Classification & Routing | 90%+ | Faster response times, accurate assignment |\n| Cross-Channel Context Management | 85%+ | Consistent experience, reduced ...",
+      "[3] AI Chat Agents for Customer Support: Top 11: Best for: Teams wanting a single AI system that covers autonomous resolution, triage, QA, and agent copilot in one deployment.\n\nPros:\n\n- Multi-agent architecture spans solve, triage, QA, and copilot rather than requiring..."
+    ],
+    "sources": [
+      {
+        "title": "Multi-Agent vs Single-Agent Architectures for Customer Support Automation (Internal KB)",
+        "url": "local://multi_agent_customer_support.md#chunk-0",
+        "snippet": "# Multi-Agent vs Single-Agent Architectures for Customer Support Automation\n\n## Overview\nCustomer support automation often starts as a single LLM agent equipped with FAQ retrieval and ticket-action tools. As workflows grow (billing disputes, refunds, technical troubleshooting, compliance escalations), teams consider multi-agent orchestration.",
+        "score": 0.92,
+        "tool": "rag_search"
+      },
+      {
+        "title": "Multi-Agent Systems: Orchestration, Communication, and Collaboration",
+        "url": "https://cosupport.ai/articles/multi-agent-systems-orchestration-communication-collaboration",
+        "snippet": "| Support Function | Automation Rate | Key Benefit |\n---\n| Ticket Classification & Routing | 90%+ | Faster response times, accurate assignment |\n| Cross-Channel Context Management | 85%+ | Consistent experience, reduced customer effort |\n| Proactive Issue Prevention | 60-75% | Lower ticket volume, higher satisfaction |\n\n## Pros and Cons of Multi-Agent Systems [...] Another major advantage is scalability without proportional cost increases. Companies report automating up to 90% of support tasks using multi-agent systems. This allows businesses to handle larger ticket volumes without hiring additional staff. For the remaining 10% of complex cases, human agents step in - armed with complete context - making these interactions more efficient, too. [...] Multi-agent systems are changing the game in customer support by using specialized agents that work together. They can handle everything from straightforward questions to intricate, multi-step issues seamlessly.\n\nKey features like orchestration, communication, and collaboration make this possible. Orchestration automates workflows, ensuring efficiency. Communication enables agents to share context, while collaboration ensures customers never have to repeat themselves or start over.",
+        "score": 0.7493,
+        "tool": "web_search"
+      },
+      {
+        "title": "AI Chat Agents for Customer Support: Top 11",
+        "url": "https://www.usefini.com/guides/best-ai-chat-agents-customer-support",
+        "snippet": "Best for: Teams wanting a single AI system that covers autonomous resolution, triage, QA, and agent copilot in one deployment.\n\nPros:\n\n- Multi-agent architecture spans solve, triage, QA, and copilot rather than requiring separate tools\n- Trained on historical tickets so the system reflects your support patterns from day one\n- Copilot for human agents supports the collaboration side of AI-assisted support\n\nCons: [...] Cons:\n\n- Pricing not publicly available, and enterprise multi-agent deployments can carry higher implementation costs\n- Breadth of agents means buyers should verify depth in any single function against focused competitors\n\nPricing: Contact sales for pricing\n\n### 6. Decagon",
+        "score": 0.7409,
+        "tool": "web_search"
+      }
+    ],
+    "confidence": "low",
+    "limitations": [
+      "Synthesis LLM call failed (Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.); findings are raw excerpts rather than synthesized prose."
+    ],
+    "next_steps": [
+      "Verify LLM API key/credits or configure a compatible provider in .env, then re-run."
+    ]
+  },
+  "checks": {
+    "valid_schema": true,
+    "expected_behavior_met": true,
+    "failure_guardrail_ok": true
+  },
+  "total_latency_ms": 7997.7
+}

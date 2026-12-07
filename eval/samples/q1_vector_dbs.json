@@ -1,0 +1,161 @@
+{
+  "id": "q1_vector_dbs",
+  "plan": {
+    "steps": [
+      {
+        "id": 1,
+        "goal": "Check internal knowledge base for relevant background",
+        "tool": "rag_search",
+        "query": "Compare the top 3 open-source vector databases for a startup building RAG products."
+      },
+      {
+        "id": 2,
+        "goal": "Search the web for current and external information",
+        "tool": "web_search",
+        "query": "Compare the top 3 open-source vector databases for a startup building RAG products."
+      }
+    ]
+  },
+  "step_results": [
+    {
+      "step_id": 1,
+      "goal": "Check internal knowledge base for relevant background",
+      "tool": "rag_search",
+      "query": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Open-Source Vector Databases for Startup RAG Products (Internal KB)",
+          "url": "local://vector_databases_for_rag.md#chunk-0",
+          "snippet": "# Open-Source Vector Databases for Startup RAG Products\n\n## Executive Summary\nStartups building Retrieval-Augmented Generation (RAG) applications typically choose among Qdrant, Weaviate, Milvus, Chroma, and pgvector. The right choice depends on scale, filtering complexity, operational overhead, and whether the team already runs PostgreSQL.\n\n## Comparison Notes",
+          "score": 0.92,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Open-Source Vector Databases for Startup RAG Products (Internal KB)",
+          "url": "local://vector_databases_for_rag.md#chunk-3",
+          "snippet": "r/Kafka in distributed mode; Milvus Lite/Standalone simplifies dev but loses multi-node resilience).\n### Weaviate\n- **Language / Engine**: Go-based vector database with GraphQL/REST/gRPC APIs.\n- **Strengths**: Built-in hybrid search (BM25 + vector), multi-tenancy support, and rich vectorizer modules.\n- **Tradeoffs**: Higher RAM utilization on large unquantized datasets; module abstractions can obscure embedding latency or cost.\n\n### pgvector (PostgreSQL Extension)\n- **Strengths**: Zero new infrastructure if already on Postgres; transactional consistency between metadata and embeddings.\n- **Tradeoffs**: Slower at high QPS or >10M vectors without careful HNSW tuning compared to dedicated Rust/C++ vector engines.",
+          "score": 0.3788,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Open-Source Vector Databases for Startup RAG Products (Internal KB)",
+          "url": "local://vector_databases_for_rag.md#chunk-2",
+          "snippet": "ctors compared to Weaviate; distributed clustering requires careful sharding planning at high scale.\n### Milvus\n- **Language / Engine**: Go + C++ distributed architecture (Zilliz).\n- **Strengths**: Designed for massive scale (hundreds of millions to billions of vectors), supports GPU indexing, DiskANN, and hybrid sparse+dense search.\n- **Tradeoffs**: High operational complexity for small teams (depends on etcd, MinIO/S3, and Pulsar/Kafka in distributed mode; Milvus Lite/Standalone simplifies dev but loses multi-node resilience).",
+          "score": 0.3668,
+          "tool": "rag_search"
+        },
+        {
+          "title": "Indian B2B SaaS Startups in HR Tech (Internal Market Brief) (Internal KB)",
+          "url": "local://indian_hrtech_saas_notes.md#chunk-1",
+          "snippet": "1. **Darwinbox** — Positioned as an enterprise-grade, AI-enabled cloud HCM platform competing directly with Workday and SAP SuccessFactors across India, SEA, and MENA. Strong in configurable workflows for large enterprises (1,000+ employees).\n2. **Keka HR** — Positioned as an employee-experience-first HR and payroll platform tailored for SMEs and mid-market tech/services companies in India, emphasizing modern UX and automated payroll compliance.\n3. **greyHR (greytHR)** — One of India's longest-standing SaaS payroll and HR automation platforms for SMBs and mid-sized firms, known for deep statutory compliance reliability and cost efficiency.\n4. **HROne** — Positioned around \"workflow-driven\" HR automation for mid-market Indian enterprises, fo",
+          "score": 0.3042,
+          "tool": "rag_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 162.5
+    },
+    {
+      "step_id": 2,
+      "goal": "Search the web for current and external information",
+      "tool": "web_search",
+      "query": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+      "status": "success",
+      "sources": [
+        {
+          "title": "Choosing a Vector Database for RAG (2026)",
+          "url": "https://infrabase.ai/blog/choosing-a-vector-database",
+          "snippet": "| Database | Type | Best for | Open source |\n------|\n| Pinecone | Managed cloud | Zero-ops, large scale | No |\n| Qdrant | Self-hosted / managed | Filtering, multi-tenancy | Yes (Apache 2.0) |\n| Weaviate | Self-hosted / managed | Built-in vectorization, hybrid search | Yes (BSD-3) |\n| Milvus | Self-hosted | GPU-accelerated, billion-scale | Yes (Apache 2.0) |\n| Chroma | Embedded / managed | Prototyping, small-scale RAG | Yes (Apache 2.0) | [...] For production RAG at scale, the choice depends on your operational preferences. Pinecone if you want fully managed with no infrastructure to think about. Qdrant or Weaviate if you want open-source with the option to self-host or use managed cloud. Milvus if you need GPU acceleration or have very large datasets.",
+          "score": 0.6972998,
+          "tool": "web_search"
+        },
+        {
+          "title": "Comparing Open Source Vector Databases for RAG Pipelines",
+          "url": "https://www.ai-infra-link.com/comparing-open-source-vector-databases-for-rag-pipelines-a-comprehensive-guide-for-2025",
+          "snippet": "Milvus excels in scalability and throughput, making it the top choice for large-scale deployments. For example, Milvus can handle millions of queries per second with low latency, making it ideal for enterprise-scale applications.\n Qdrant leads in low-latency searches, ideal for real-time applications. For example, Qdrant can retrieve the most similar vectors to a given query in microseconds, making it ideal for real-time applications like chatbots. [...] LangChain remains the most popular open-source framework for building RAG systems in 2025. It offers seamless integration with all the vector databases discussed above, including:\n\n Milvus: Via the `Milvus` wrapper for vector storage and retrieval.\n Qdrant: Through the `QdrantVectorStore` class.\n Chroma: Using the `Chroma` integration for persistent storage.\n Weaviate: Supported via the `Weaviate` vector store.\n FAISS: Integrated through the `FAISS` wrapper for in-memory operations. [...] ## Top Open-Source Vector Databases for RAG in 2025\n\nAs of 2025, several open-source vector databases have risen to prominence, each offering unique strengths for RAG applications. Below, we compare the most widely adopted options:\n\n### 1. Milvus\n\nOverview: Developed by Zilliz, Milvus is a cloud-native vector database designed for large-scale similarity search and AI applications. It supports hybrid search (combining vector and scalar filtering) and offers robust scalability.\n\nKey Features:",
+          "score": 0.6846858,
+          "tool": "web_search"
+        },
+        {
+          "title": "We Tested 10 Open-Source Vector DB for RAG at Scale",
+          "url": "https://www.bacancytechnology.com/insights/vector-db-for-rag",
+          "snippet": "| Database | License | Best Enterprise Use Case | Avoid If |\n------|\n| Qdrant | Open Source | General enterprise RAG | You need billion-scale immediately |\n| Milvus | Open Source | Massive-scale deployments | You want operational simplicity |\n| Weaviate | Open Source | Hybrid search RAG | Resource efficiency is critical |\n| Chroma | Open Source | Prototyping | Production scale is required |\n| pgvector | Open Source | PostgreSQL environments | Starting greenfield | [...] | FAISS | Open Source | Embedded retrieval | You need database features |\n| Elasticsearch | Open Source | Existing ELK deployments | Greenfield RAG deployment |\n| Vespa | Open Source | Extreme-scale search | Small teams |\n| LanceDB | Open Source | Edge/local AI | Large enterprise workloads |\n| TiDB Vector Search | Open Source | SQL + vectors | Pure vector search needs |",
+          "score": 0.6735139,
+          "tool": "web_search"
+        },
+        {
+          "title": "Top 5 Open Source Vector Databases for RAG | Techbola",
+          "url": "https://techbola.com/233/top-5-open-source-vector-databases-rag",
+          "snippet": "| Database | Best for | Scale | Notable |\n------|\n| Milvus | Large scale production search | Up to billions of vectors | Largest community, over 42,000 GitHub stars |\n| Qdrant | Low latency filtered search | Up to roughly a billion vectors | Strong free tier, sparse and multi vector support |\n| Weaviate | Built in hybrid search | Large scale | Combines vector, keyword, and metadata search natively | [...] Under roughly a million vectors, Chroma or pgvector will cover most needs with the least setup. Approaching a billion vectors or beyond, Milvus and Qdrant are built for that scale from the ground up. Everything in between usually comes down to whether hybrid search or Postgres compatibility matters more to the team building it. [...] ## Milvus\n\nMilvus is the most widely adopted open source vector database, built specifically for large scale embedding search. It supports vector indexing alongside scalar filtering and hybrid search, and deploys cleanly through Docker and Kubernetes. If the plan is to eventually handle billions of vectors, Milvus is usually the first name that comes up.\n\n## Qdrant",
+          "score": 0.65654814,
+          "tool": "web_search"
+        },
+        {
+          "title": "Best Vector Databases for RAG: Top Picks for 2026 | TiDB",
+          "url": "https://www.pingcap.com/compare/best-vector-database",
+          "snippet": "| Database | Deployment | Open Source? | Hybrid Search | Filtering Strength | Common Index Types | Integrations | Pricing Model |\n ---  ---  ---  --- |\n| TiDB Vector Search | Managed + self-hosted | Yes (TiDB is open source) | Yes | Strong | HNSW (vector), plus SQL indexes | LangChain, LlamaIndex | Cloud usage-based; self-hosted infra cost |\n| Pinecone | Managed | No | Yes | Strong | Managed ANN options | LangChain, LlamaIndex | Usage-based + tiers | [...] Start with your real schema and filters early, not a toy dataset\n\n### Milvus (and Zilliz) — Scalable Vector Store for High-Volume Workloads\n\nMilvus is an open-source vector database built for vector similarity search and large embedding collections, offering multiple indexing approaches. Zilliz is the managed service based on Milvus for teams that prefer a hosted deployment model.\n\n#### Best For [...] Milvus (or Weaviate for broader UX/ecosystem)\n\n### Best Postgres Option (pgvector) for “Good Enough” Similarity Search\n\nPostgreSQL (pgvector)\n\n### Best for Hybrid Search (BM25 + Vector) and Filtering-Heavy Apps\n\nOpenSearch/Elasticsearch (or Weaviate)\n\n### Best Pinecone Alternatives (Managed + Open Source)\n\nTiDB, Weaviate, Qdrant, Milvus/Zilliz\n\n## Vector Database Comparison Table (Features, Tradeoffs, Pricing)",
+          "score": 0.61682045,
+          "tool": "web_search"
+        }
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_ms": 2053.9
+    }
+  ],
+  "filter_stats": {
+    "raw_count": 9,
+    "kept_count": 8,
+    "removed_duplicates": 0,
+    "removed_low_score": 1,
+    "removed_noisy": 0,
+    "sanitized_injections": 0
+  },
+  "final_answer": {
+    "question": "Compare the top 3 open-source vector databases for a startup building RAG products.",
+    "short_answer": "LLM synthesis failed; returning top retrieved source excerpts directly to avoid fabricating unverified claims.",
+    "key_findings": [
+      "[1] Open-Source Vector Databases for Startup RAG Products (Internal KB): # Open-Source Vector Databases for Startup RAG Products\n\n## Executive Summary\nStartups building Retrieval-Augmented Generation (RAG) applications typically choose among Qdrant, Weaviate, Milvus, Chroma, and pgvector. The...",
+      "[2] Choosing a Vector Database for RAG (2026): | Database | Type | Best for | Open source |\n------|\n| Pinecone | Managed cloud | Zero-ops, large scale | No |\n| Qdrant | Self-hosted / managed | Filtering, multi-tenancy | Yes (Apache 2.0) |\n| Weaviate | Self-hosted / m...",
+      "[3] Comparing Open Source Vector Databases for RAG Pipelines: Milvus excels in scalability and throughput, making it the top choice for large-scale deployments. For example, Milvus can handle millions of queries per second with low latency, making it ideal for enterprise-scale appl..."
+    ],
+    "sources": [
+      {
+        "title": "Open-Source Vector Databases for Startup RAG Products (Internal KB)",
+        "url": "local://vector_databases_for_rag.md#chunk-0",
+        "snippet": "# Open-Source Vector Databases for Startup RAG Products\n\n## Executive Summary\nStartups building Retrieval-Augmented Generation (RAG) applications typically choose among Qdrant, Weaviate, Milvus, Chroma, and pgvector. The right choice depends on scale, filtering complexity, operational overhead, and whether the team already runs PostgreSQL.\n\n## Comparison Notes",
+        "score": 0.92,
+        "tool": "rag_search"
+      },
+      {
+        "title": "Choosing a Vector Database for RAG (2026)",
+        "url": "https://infrabase.ai/blog/choosing-a-vector-database",
+        "snippet": "| Database | Type | Best for | Open source |\n------|\n| Pinecone | Managed cloud | Zero-ops, large scale | No |\n| Qdrant | Self-hosted / managed | Filtering, multi-tenancy | Yes (Apache 2.0) |\n| Weaviate | Self-hosted / managed | Built-in vectorization, hybrid search | Yes (BSD-3) |\n| Milvus | Self-hosted | GPU-accelerated, billion-scale | Yes (Apache 2.0) |\n| Chroma | Embedded / managed | Prototyping, small-scale RAG | Yes (Apache 2.0) | [...] For production RAG at scale, the choice depends on your operational preferences. Pinecone if you want fully managed with no infrastructure to think about. Qdrant or Weaviate if you want open-source with the option to self-host or use managed cloud. Milvus if you need GPU acceleration or have very large datasets.",
+        "score": 0.6973,
+        "tool": "web_search"
+      },
+      {
+        "title": "Comparing Open Source Vector Databases for RAG Pipelines",
+        "url": "https://www.ai-infra-link.com/comparing-open-source-vector-databases-for-rag-pipelines-a-comprehensive-guide-for-2025",
+        "snippet": "Milvus excels in scalability and throughput, making it the top choice for large-scale deployments. For example, Milvus can handle millions of queries per second with low latency, making it ideal for enterprise-scale applications.\n Qdrant leads in low-latency searches, ideal for real-time applications. For example, Qdrant can retrieve the most similar vectors to a given query in microseconds, making it ideal for real-time applications like chatbots. [...] LangChain remains the most popular open-source framework for building RAG systems in 2025. It offers seamless integration with all the vector databases discussed above, including:\n\n Milvus: Via the `Milvus` wrapper for vector storage and retrieval.\n Qdrant: Through the `QdrantVectorStore` class.\n Chroma: Using the `Chroma` integration for persistent storage.\n Weaviate: Supported via the `Weaviate` vector store.\n FAISS: Integrated through the `FAISS` wrapper for in-memory operations. [...] ## Top Open-Source Vector Databases for RAG in 2025\n\nAs of 2025, several open-source vector databases have risen to prominence, each offering unique strengths for RAG applications. Below, we compare the most widely adopted options:\n\n### 1. Milvus\n\nOverview: Developed by Zilliz, Milvus is a cloud-native vector database designed for large-scale similarity search and AI applications. It supports hybrid search (combining vector and scalar filtering) and offers robust scalability.\n\nKey Features:",
+        "score": 0.6847,
+        "tool": "web_search"
+      }
+    ],
+    "confidence": "low",
+    "limitations": [
+      "Synthesis LLM call failed (Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.); findings are raw excerpts rather than synthesized prose."
+    ],
+    "next_steps": [
+      "Verify LLM API key/credits or configure a compatible provider in .env, then re-run."
+    ]
+  },
+  "checks": {
+    "valid_schema": true,
+    "expected_behavior_met": true,
+    "failure_guardrail_ok": true
+  },
+  "total_latency_ms": 9400.9
+}
